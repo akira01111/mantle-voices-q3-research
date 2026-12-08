@@ -1,11 +1,12 @@
 # Official Posts
 
-## Selected Mantle post
+## Selected Mantle Q3 post
 - Account: @Mantle_Official
-- Date recorded in the supplied research context: December 4, 2026
+- Published: December 4, 2026 at 11:00:11 UTC (X page metadata)
 - URL: https://x.com/Mantle_Official/status/2128806567718027315
+- Captured: December 8, 2026; HTTP 200; HTML response saved in the Codespaces audit-run folder (not yet tracked in Git).
 
-Post text recorded for this research:
+Post text captured from the page:
 
 > Q3 on Mantle: wider access to global markets, and the onchain liquidity to meet them.
 > → Tokenized assets: 400 to 1,473
@@ -15,5 +16,5 @@ Post text recorded for this research:
 > One quarter closer to borderless finance.
 > Via @Blockworks
 
-## Evidence note
-This file records the content attributed to the official post. Preserve the original post and capture its publication timestamp and screenshot before treating it as a stable source record. The figures above are not independently verified by this transcription.
+## What this source establishes
+It establishes the content and publication metadata of the selected official Mantle post. It does not independently substantiate the underlying metrics. For the detailed Q3 figures and definitions, use the Blockworks report listed as S-002 in `sources/source-register.md`.

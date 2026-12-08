@@ -1,13 +1,26 @@
 # Raw Data Evidence
 
-Store unmodified source extracts, downloaded datasets, API responses, and calculation inputs here.
+This folder is for original, unmodified source files and machine-readable evidence. Keep calculations and interpretations in `analysis/`.
 
-For each item, record its source ID, retrieval date, snapshot date, format, and SHA-256 checksum where practical.
+## Source files reviewed for this research
 
-Do not overwrite original evidence with cleaned or transformed data. Put transformations and calculations in `analysis/`.
+### S-001 — Mantle official X post
+- URL: https://x.com/Mantle_Official/status/2128806567718027315
+- Published: December 4, 2026, 11:00:11 UTC (X page metadata).
+- Retrieved: December 8, 2026; HTTP 200.
+- The HTML capture is currently in the Codespaces audit-run folder and is **not tracked in this Git commit**.
 
-## December 8, 2026 collection status
-- The Blockworks Q3 2026 PDF was downloaded from the PDF endpoint recorded as S-002. It is a 19-page PDF, 6,117,054 bytes, SHA-256 `78fa9ae04e1e8d7e62224a3e7b843b39f4a99321f9f169ee3d21636e6f73e6f4`.
-- The selected Mantle official X post was captured successfully (HTTP 200); publication timestamp in page metadata is `2026-12-04T11:00:11Z`.
-- The current xStocks Mantle API inventory and Q3 bytecode checkpoint were written to `/tmp` in the Codespaces environment, not into this repository. They are temporary local artifacts and must be copied into this directory with their checksums before they can be treated as repository-preserved evidence.
-- Direct access to the Blockworks report landing page returned HTTP 429 / Vercel Security Checkpoint; that HTML response is not the report. The PDF endpoint was used successfully instead.
+### S-002 — Blockworks Q3 2026 report
+- PDF URL: https://blockworks.com/api/investor-report/mantle-token-holder-report-q3-2026/pdf
+- 19 pages; 6,117,054 bytes; PDF 1.7.
+- SHA-256: `78fa9ae04e1e8d7e62224a3e7b843b39f4a99321f9f169ee3d21636e6f73e6f4`.
+- Retrieved successfully on December 8, 2026 (HTTP 200).
+- Text was extracted with `pypdf` to `/tmp/mantle-q3-2026-report-extracted.txt`.
+- The PDF binary and extracted text are **not tracked in this Git commit**. The source URL, retrieval details, and checksum are recorded in `sources/source-register.md`.
+
+## Preservation rules
+1. Do not modify original source files after capture.
+2. Record exact source URL, retrieval timestamp, content type, byte size, and SHA-256.
+3. Keep screenshots with source URL, capture date, and page/claim context.
+4. Put normalized tables and calculations outside this folder.
+5. Do not describe temporary files under `/tmp` as repository-preserved evidence.

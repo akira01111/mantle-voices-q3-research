@@ -1,49 +1,37 @@
 # Calculations
 
 ## Status
-Report-derived arithmetic has been reproduced below. These checks validate calculations from reported values, not the underlying onchain dataset.
+The following arithmetic has been reproduced from values printed in the Blockworks Q3 2026 report. It does not independently verify the source dataset.
 
 | Measure | Calculation | Result |
 |---|---|---:|
 | Listing increase | 1,473 - 400 | +1,073 listings |
-| Listing growth | (1,473 - 400) / 400 × 100 | +268.25% (~268%) |
+| Listing growth | (1,473 - 400) / 400 × 100 | +268.25% |
 | xStocks share of listings | 1,464 / 1,473 × 100 | 99.39% |
-| Stablecoin supply QoQ | (552 - 500) / 500 × 100 | +10.4% (~10%) |
+| Stablecoin supply QoQ | (552 - 500) / 500 × 100 | +10.4% |
 | Lending deposits QoQ | (338 - 553) / 553 × 100 | -38.88% |
 | Lending deposits YoY multiple | 338 / 32 | 10.56x |
-| DEX spot volume QoQ | (249 - 552) / 552 × 100 | -54.89% (~-54.9%) |
-| Fluxion tokenized-equity trading QoQ | (1.02 - 1.01) / 1.01 × 100 | +0.99% (~flat) |
+| DEX spot volume QoQ | (249 - 552) / 552 × 100 | -54.89% |
 | Wrapped-xStocks pair-count change | (16 - 12) / 12 × 100 | +33.33% |
 | Tokenized-asset share of DEX volume | 1.3 / 249 × 100 | ~0.52% |
 
-Values in millions are used consistently where applicable. Several report inputs are rounded, so derived percentages are approximate.
+The report's $1.02M and $1.01M Fluxion volume values are rounded. The correct description is **broadly flat**, as the report states; the apparent 0.99% difference should not be presented as a precise growth rate.
 
-## Additional arithmetic checks
-- Q3 tokenized-asset category counts: 1,464 + 3 + 3 + 2 + 1 = 1,473.
-- Stablecoin wallet allocation reported by Blockworks: $446M exchange-labelled (~80.8% of $552M); $55M lending (~10.0%); DEX pools less than $1M (<0.2%). The report rounds the first two to 81% and 10%.
-- Bridged components of TVS: $557M canonical + $668M external = $1.225B, approximately 76.1% of $1.61B TVS. The report states approximately 76%.
-- Tokenized-asset supply components named in the report: $164M MI4 + $129M yield-bearing stablecoins + $21M tokenized gold = $314M, compared with reported total $319M. The $5M difference is not reconciled in the extracted text; do not assign it to a category.
+## Category count check
+1,464 equities/ETFs + 3 Treasury products + 3 commodities + 2 yield-bearing stablecoins + 1 MI4 token = 1,473 listings.
 
-## RPC boundary arithmetic / identifiers
-- Chain ID: 5000 (Mantle Mainnet).
-- Q3 first block: 97,366,844 at `2026-07-01T00:00:00Z`.
-- Q3 final block: 101,341,243 at `2026-09-30T23:59:58Z`.
-- First block at or after October 1: 101,341,244 at `2026-10-01T00:00:00Z`.
-- Q3-end block hash: `0x7c8e9a731e84c13701da2c43749a459615d07c6473e8ddca264b6f1caef51343`.
+## Stablecoin allocation arithmetic
+- $446M / $552M = 80.8% (report rounds to 81%).
+- $55M / $552M = 10.0% (report states 10%).
+- DEX pools held less than $1M, or less than 0.2% of $552M.
 
-## Current catalog code-presence check (not an asset count)
-- Current catalog: 1,513 records.
-- Addresses queried: 3,026 (base token + wrapper V2).
-- Non-empty bytecode at Q3-end: 2,906 addresses.
-- Empty code at Q3-end: 120 addresses.
-- These address totals must not be converted into asset totals without grouping each asset's two contract results.
-- Binary-search sample UMCx: base token first code block 103,653,592 (`2026-11-23T12:38:16Z`); wrapper V2 first code block 103,653,618 (`2026-11-23T12:39:08Z`).
+## Total Value Secured composition check
+- Canonically bridged: $557M.
+- Externally bridged: $668M.
+- Natively minted: $70M.
+- Tokenized-asset supply: $319M.
+- Sum of rounded components: $1.614B, consistent with the report's rounded $1.61B total.
+- Bridged components: $557M + $668M = $1.225B, approximately 76.1% of $1.61B.
 
-## Calculation protocol
-- Percentage change = ((ending value - beginning value) / beginning value) × 100.
-- Year-over-year multiple = current-period value / comparable prior-year value.
-- Category share = category count / total count × 100.
-
-Record exact numerator, denominator, units, date, source ID, and exclusions for every calculation. Do not calculate from rounded values if more precise source values are available.
-
-A calculation is valid only if compared values have matching definitions, scope, and measurement basis. Otherwise mark the comparison as not comparable.
+## Reproducibility note
+All amounts are in USD unless stated otherwise. Values are in millions where shown as `M` in the source. Derived percentages are approximate because Blockworks rounds several inputs. The source PDF is S-002 in `sources/source-register.md`.
