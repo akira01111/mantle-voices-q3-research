@@ -93,6 +93,4 @@ Do not upgrade a report-sourced figure into an independently verified onchain fa
 
 The PDF's recorded SHA-256 and retrieval metadata are in `sources/source-register.md`. The PDF binary and the original HTML capture are not yet tracked in this Git commit; see `evidence/raw-data/README.md`.
 
-## Publication status
 
-**HELD — not ready to publish.** Use only statements traceable to the primary post or the cited report, retain all metric caveats, and do not imply that listing growth alone demonstrates liquidity depth.
